@@ -2327,23 +2327,30 @@ function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
 # ENTRY POINT
 # ─────────────────────────────────────────────────────────────
 
-if __name__ == "__main__":
-    print("Initialising database…")
-    init_db()
-    print(f"Starting ExamPortal on http://localhost:{PORT}")
-    print()
-    print("  Default logins:")
-    print("  ┌─────────────────────────────────────────┐")
-    print("  │ admin@school.com    / Admin123   (Admin) │")
-    print("  │ teacher@school.com  / Teacher123         │")
-    print("  │ student@school.com  / Student123         │")
-    print("  └─────────────────────────────────────────┘")
-    print()
-    print("  Press Ctrl+C to stop.")
-    print()
+#if __name__ == "__main__":
+#    print("Initialising database…")
+#    init_db()
+#    print(f"Starting ExamPortal on http://localhost:{PORT}")
+#    print()
+#    print("  Default logins:")
+#    print("  ┌─────────────────────────────────────────┐")
+#    print("  │ admin@school.com    / Admin123   (Admin) │")
+#    print("  │ teacher@school.com  / Teacher123         │")
+#    print("  │ student@school.com  / Student123         │")
+#    print("  └─────────────────────────────────────────┘")
+#    print()
+#    print("  Press Ctrl+C to stop.")
+#    print()
+#
+#    server = http.server.ThreadingHTTPServer(("", PORT), Handler)
+#    try:
+#        server.serve_forever()
+#    except KeyboardInterrupt:
+#        print("\nStopped.")
 
-    server = http.server.ThreadingHTTPServer(("", PORT), Handler)
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nStopped.")
+if __name__ == "__main__":
+    init_db()
+    port = int(os.environ.get("PORT", 8000))
+    server = http.server.ThreadingHTTPServer(("0.0.0.0", port), Handler)
+    print(f"Server running on port {port}")
+    server.serve_forever()
